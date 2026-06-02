@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:vantiq_ecommerce;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+security:
+  cors:
+    allowed-origins: http://localhost
+
+vantiq:
+  security:
+    default-admin-email: admin@vantiq.local
+    default-admin-password: admin123
+    jwt:
+      secret: test-local-secret-for-jwt-signature
+      access-token-seconds: 3600
+      refresh-token-seconds: 604800
+      password-reset-seconds: 1800

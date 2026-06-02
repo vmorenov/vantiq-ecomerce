@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: vantiq-ecommerce-bff
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+security:
+  cors:
+    allowed-origins: http://localhost,http://localhost:3000,http://localhost:5173
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+vantiq:
+  security:
+    default-admin-email: admin@vantiq.local
+    default-admin-password: admin123
+    jwt:
+      secret: ${JWT_SECRET:vantiq-local-development-secret-change-me}
+      access-token-seconds: ${JWT_ACCESS_TOKEN_SECONDS:3600}
+      refresh-token-seconds: ${JWT_REFRESH_TOKEN_SECONDS:604800}
+      password-reset-seconds: ${PASSWORD_RESET_SECONDS:1800}
+  payments:
+    webpay:
+      host: ${WEBPAY_HOST:https://webpay3gint.transbank.cl}
+      commerce-code: ${WEBPAY_COMMERCE_CODE:597055555532}
+      api-key: ${WEBPAY_API_KEY:}
+      return-url: ${WEBPAY_RETURN_URL:http://localhost/api/payments/return}
